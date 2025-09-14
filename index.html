@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product List</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+  min-height: 100vh;
+}
+select {
+  padding: 8px 12px;
+  margin-bottom: 20px;
+  border-radius: 6px;
+  border: 1px solid #aaa;
+  transition: all 0.3s ease;
+}
+select:focus {
+  outline: none;
+  border-color: #764ba2;
+  box-shadow: 0 0 8px rgba(118, 75, 162, 0.4);
+}
+.product {
+  background: #fff;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.4s ease;
+  position: relative;
+}
+.product:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+/* Category colors */
+.product[name="books"] { border-left: 6px solid #3b82f6; }
+.product[name="shirts"] { border-left: 6px solid #22c55e; }
+.product[name="gadgets"] { border-left: 6px solid #f97316; }
+.hidden {
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+</style>
+</head>
+<body>
+<h2>🛒 Product List</h2>
+<label for="category"><strong>Filter by Category:</strong></label>
+<select id="category">
+  <option value="all">All</option>
+  <option value="books">Books</option>
+  <option value="shirts">Shirts</option>
+  <option value="gadgets">Gadgets</option>
+</select>
+<div id="productList">
+  <h4 class="product" name="books">Novel</h4>
+  <h4 class="product" name="shirts">T-shirt</h4>
+  <h4 class="product" name="gadgets">Headphone</h4>
+  <h4 class="product" name="books">Cook Book</h4>
+  <h4 class="product" name="shirts">Jeans</h4>
+  <h4 class="product" name="gadgets">Smartphone</h4>
+</div>
+<script>
+const dropdown = document.getElementById('category');
+const products = document.querySelectorAll('.product');
+dropdown.addEventListener('change', () => {
+  const selected = dropdown.value;
+  products.forEach(product => {
+    if (selected === "all" || product.getAttribute("name") === selected) {
+      product.classList.remove("hidden");
+    } else {
+      product.classList.add("hidden");
+    }
+  });
+});
+</script>
+</body>
+</html>
